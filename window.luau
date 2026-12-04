@@ -256,10 +256,14 @@ local function model_of(cx: WindowCx, list: { radar.Agent }, now: number, s: Set
 	end
 	local positions: { [number]: number } = {}
 	local tab_names: { [number]: string } = {}
+	local tab_colors: { [number]: string } = {}
 	for _, t in cx.session:tabs() do
 		positions[t.id] = t.position
 		if t.name and t.name ~= "" then
 			tab_names[t.id] = t.name
+		end
+		if t.color then
+			tab_colors[t.id] = t.color
 		end
 	end
 	return radar.build({
@@ -268,6 +272,7 @@ local function model_of(cx: WindowCx, list: { radar.Agent }, now: number, s: Set
 		sessions = sessions,
 		positions = positions,
 		tab_names = tab_names,
+		tab_colors = tab_colors,
 		branches = branches_of(cx, list, now),
 		focused = cx.session:focused(),
 		now = now,

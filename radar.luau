@@ -51,6 +51,8 @@ export type Row = {
 	since: number,
 	parked: boolean,
 	session_id: number?,
+	-- The color label the user gave the agent's tab (a TabColor), if any.
+	color: string?,
 }
 
 export type Section = {
@@ -81,6 +83,8 @@ export type Input = {
 	positions: { [number]: number },
 	-- Tab id -> the name the user gave the tab, when it has one.
 	tab_names: { [number]: string },
+	-- Tab id -> the color label the user gave the tab, when it has one.
+	tab_colors: { [number]: string },
 	-- Branch by pane, when known (the window reads it for local agents only).
 	branches: { [number]: string },
 	focused: number?,
@@ -339,6 +343,7 @@ function radar.build(input: Input): Model
 			since = since,
 			parked = a.parked == true,
 			session_id = a.session,
+			color = if a.tab then input.tab_colors[a.tab] else nil,
 		})
 	end
 	table.sort(rows, compare)
