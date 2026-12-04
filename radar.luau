@@ -79,6 +79,8 @@ export type Input = {
 	sessions: { { id: number, name: string } },
 	-- Tab id -> one-based position in its session.
 	positions: { [number]: number },
+	-- Tab id -> the name the user gave the tab, when it has one.
+	tab_names: { [number]: string },
 	-- Branch by pane, when known (the window reads it for local agents only).
 	branches: { [number]: string },
 	focused: number?,
@@ -323,7 +325,9 @@ function radar.build(input: Input): Model
 		table.insert(rows, {
 			pane = a.pane,
 			kind = kind,
-			name = if cwd ~= "" then radar.basename(cwd) else a.title or ("pane " .. a.pane),
+			name = if a.tab and input.tab_names[a.tab] then input.tab_names[a.tab]
+				elseif cwd ~= "" then radar.basename(cwd)
+				else a.title or ("pane " .. a.pane),
 			branch = input.branches[a.pane],
 			session = session,
 			where = where,
